@@ -1,5 +1,9 @@
 import type { PluginContext, PluginModule } from "@gumi/plugin-sdk";
 import { manifest } from "./manifest";
+import { TEMPLATE_META } from "./templates/ids";
+import { runTemplate } from "./framework/run";
+// Side-effect import: registers every template descriptor into the registry.
+import "./templates";
 
 /**
  * The plugin's executable entry. `gumi-plugin build` bundles this file (and every
@@ -9,21 +13,30 @@ import { manifest } from "./manifest";
  * `ctx.host` is NOT the live host: it is the capability-gated membrane RPC proxy
  * (`@gumi/plugin-sdk`'s `PluginHostApi`). Every call is mediated; denied verbs are
  * structurally absent from the type.
+ *
+ * One handler shape serves every template (#298): the command id IS the template
+ * id, so `runTemplate` dispatches through the registry. Ids come from the same
+ * `TEMPLATE_META` the manifest declares, so the host's declared-vs-registered
+ * consistency check can never drift.
  */
 const plugin: PluginModule = {
   manifest,
   async activate(ctx: PluginContext) {
-    // This plugin also ships a UI panel; the host renders `dist/ui/index.html`
-    // in a null-origin sandboxed iframe and relays messages (spec §3).
     ctx.log.info(`${manifest.name} activated`);
 
-    // Bind the "hello" command declared in `manifest.contributes.commands` (raw,
-    // un-namespaced id). The host namespaces it to `${manifest.id}.hello` and invokes
-    // this handler by id when the command runs; its return value flows back to the host.
-    ctx.commands.register("hello", async (args) => {
-      ctx.host.ui.toast({ message: `Hello from ${manifest.name}!`, level: "info" });
-      return { ok: true, args };
-    });
+    for (const template of TEMPLATE_META) {
+      ctx.commands.register(template.id, async (args) => {
+        try {
+          return await runTemplate(ctx.host, template.id, args);
+        } catch (err) {
+          // Surface the failure to the operator rather than dying silently; the
+          // host still records the rejection.
+          const message = err instanceof Error ? err.message : String(err);
+          ctx.host.ui.toast({ message, level: "error" });
+          throw err;
+        }
+      });
+    }
 
     // `ctx.signal` aborts on teardown — hang cleanup off it.
     ctx.signal.addEventListener("abort", () => {

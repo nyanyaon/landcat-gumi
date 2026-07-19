@@ -224,3 +224,17 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
 //   LayoutElement { id; kind; x; y; w; h; rotation?; props }
 ```
 `addLayout` returns `LayoutDocV2`; `getLayout` returns `StoredLayoutDoc = LayoutDoc | LayoutDocV2`.
+
+---
+
+## 8. Gotchas found the hard way
+
+- **Contribution ids must be unique ACROSS kinds, not just within one.** The host validator
+  rejects a manifest where a `commands` entry and a `geoprocessors` entry share an id
+  (`duplicate contribution id "x" (contribution ids must be unique within and across
+  contribution kinds)`). lobar suffixes its param dialogs `-params` for this reason.
+- **`validateManifest` returns contribution ids already namespaced** as `${pluginId}.${id}`,
+  but `buildActivateSnippet` / `ctx.commands.register` want the **raw** un-namespaced id.
+  Strip the prefix when feeding validator output back into the activation path.
+- **`selection.current()` may return empty `layerIds`** while still naming `featureIds` — fall
+  back to scanning `project.listLayers()` rather than assuming the layer set is populated.
