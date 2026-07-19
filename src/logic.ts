@@ -2,6 +2,7 @@ import type { PluginContext, PluginModule } from "@gumi/plugin-sdk";
 import { manifest } from "./manifest";
 import { TEMPLATE_META } from "./templates/ids";
 import { runTemplate } from "./framework/run";
+import { installNetworkAdapters } from "./adapters";
 // Side-effect import: registers every template descriptor into the registry.
 import "./templates";
 
@@ -22,6 +23,10 @@ import "./templates";
 const plugin: PluginModule = {
   manifest,
   async activate(ctx: PluginContext) {
+    // Attach the network-backed ingests to the shared runner (#299). `net` is
+    // Gated, so the adapters themselves feature-detect before using it.
+    installNetworkAdapters(ctx.host);
+
     ctx.log.info(`${manifest.name} activated`);
 
     for (const template of TEMPLATE_META) {

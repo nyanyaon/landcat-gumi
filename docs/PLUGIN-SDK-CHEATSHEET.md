@@ -238,3 +238,13 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
   Strip the prefix when feeding validator output back into the activation path.
 - **`selection.current()` may return empty `layerIds`** while still naming `featureIds` — fall
   back to scanning `project.listLayers()` rather than assuming the layer set is populated.
+- **The QuickJS sandbox has NO `TextDecoder` / `TextEncoder` / `atob`.** Verified by probe —
+  available globals are `Uint8Array`, `DataView`, `ArrayBuffer`, `JSON`, `Math`, `Map`,
+  `Promise`, `BigInt`, `String.fromCharCode`. Since `net.fetch` returns `body: Uint8Array`,
+  **even parsing a JSON response requires hand-rolled UTF-8 decoding** (`src/adapters/utf8.ts`).
+  This also rules out libraries that decode strings via `TextDecoder` — notably `pbf`, and
+  therefore `@mapbox/vector-tile`, which is why lobar ships its own MVT decoder.
+- **`permissions.network` is a build-time constant.** The allowlist is baked into the package
+  and validated before any code runs, so endpoint hosts cannot be configured at runtime —
+  changing one means editing `src/config.ts`, rebuilding, and re-installing (a new package is
+  a new consent).

@@ -1,6 +1,7 @@
 import { PLUGIN_API_VERSION, type PluginManifest, type PluginParamDecl } from "@gumi/plugin-sdk";
 import { TEMPLATE_META } from "./templates/ids";
 import { PAPER_IDS } from "./framework/paper";
+import { NETWORK_HOSTS } from "./config";
 
 /**
  * The static plugin manifest (handoff spec §6). `gumi-plugin build` bundles this
@@ -49,9 +50,11 @@ export const manifest = {
   author: "nyanyaon",
   entries: { logic: "dist/logic.js" },
   activationEvents: ["onCommand"],
-  // Egress ceiling. Still empty: the framework itself needs no network. The
-  // PostGIS + MVT hosts are declared here when the ingest adapters land (#299).
-  permissions: { network: [] },
+  // Egress ceiling (#299). Declaration is the CEILING, the runtime prompt is the
+  // grant — the host refuses any host not listed here, and refuses private /
+  // internal / same-app addresses regardless. Sourced from `src/config.ts` so
+  // the allowlist can never drift from the URLs the adapters actually call.
+  permissions: { network: NETWORK_HOSTS },
   contributes: {
     commands: TEMPLATE_META.map((t) => ({
       id: t.id,
