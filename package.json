@@ -9,10 +9,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@nyanyaon/gumi-plugin-sdk": "file:../../../tmp/gumi-plugin-publish-Yd2P4d/@nyanyaon__gumi-plugin-sdk/nyanyaon-gumi-plugin-sdk-0.1.0.tgz"
+    "@nyanyaon/gumi-plugin-sdk": "^0.1.0"
   },
   "devDependencies": {
-    "@nyanyaon/gumi-plugin-cli": "file:../../../tmp/gumi-plugin-publish-Yd2P4d/@nyanyaon__gumi-plugin-cli/nyanyaon-gumi-plugin-cli-0.1.0.tgz",
+    "@nyanyaon/gumi-plugin-cli": "^0.1.0",
     "typescript": "^5.9.3"
   }
 }
