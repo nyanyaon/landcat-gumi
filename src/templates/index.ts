@@ -6,6 +6,6 @@
  * barrel from `src/logic.ts` pulls them all into the bundle.
  */
 import "./peta-kerja"; // #300
-// import "./peta-telaah-spasial";   // #301
+import "./peta-telaah-spasial"; // #301
 
 export {};

@@ -22,6 +22,19 @@ export const PETA_KERJA_PARAMS: PluginParamDecl[] = [
   { id: "tahun", label: "Tahun", type: "string", default: "" },
 ];
 
+/**
+ * Peta telaah spasial (#296). `catatan` is where the operator adds the legal /
+ * narrative findings that lobar must never generate itself — separate items
+ * with `|` or a newline. `luasM2` overrides the computed subject area.
+ */
+export const PETA_TELAAH_PARAMS: PluginParamDecl[] = [
+  { id: "jenisPermohonan", label: "Jenis Permohonan", type: "string", default: "" },
+  { id: "pemohon", label: "Nama Pemohon", type: "string", default: "" },
+  { id: "luasM2", label: "Luas Permohonan (m2, kosongkan = hitung otomatis)", type: "number", default: 0, min: 0 },
+  { id: "catatan", label: "Catatan tambahan (pisahkan dengan |)", type: "string", default: "" },
+];
+
 export const TEMPLATE_PARAMS: Record<string, PluginParamDecl[]> = {
   "peta-kerja": PETA_KERJA_PARAMS,
+  "peta-telaah-spasial": PETA_TELAAH_PARAMS,
 };
