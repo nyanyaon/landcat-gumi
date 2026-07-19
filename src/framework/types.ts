@@ -46,6 +46,12 @@ export interface IngestAdapters {
 /** Everything a template is handed for one run. */
 export interface TemplateIo {
   host: PluginHostApi;
+  /**
+   * The active project id, resolved before `analyze` runs. `buildSheet` is
+   * synchronous and every host call is async across the membrane, so anything
+   * the sheet needs from the host must be resolved ahead of it.
+   */
+  projectId: string | null;
   params: TemplateParams;
   paper: PaperSpec;
   /** Derived from the subject's extent. */

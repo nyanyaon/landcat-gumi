@@ -2,6 +2,7 @@ import { PLUGIN_API_VERSION, type PluginManifest, type PluginParamDecl } from "@
 import { TEMPLATE_META } from "./templates/ids";
 import { PAPER_IDS } from "./framework/paper";
 import { NETWORK_HOSTS } from "./config";
+import { TEMPLATE_PARAMS } from "./templates/params";
 
 /**
  * The static plugin manifest (handoff spec §6). `gumi-plugin build` bundles this
@@ -68,7 +69,8 @@ export const manifest = {
       title: t.title,
       category: "Lobar",
       description: t.description,
-      params: COMMON_PARAMS,
+      // Common paper/scale/basemap params, then whatever the template adds.
+      params: [...COMMON_PARAMS, ...(TEMPLATE_PARAMS[t.id] ?? [])],
     })),
   },
 } satisfies PluginManifest;

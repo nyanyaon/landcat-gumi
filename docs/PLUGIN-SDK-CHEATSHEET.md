@@ -248,3 +248,16 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
   and validated before any code runs, so endpoint hosts cannot be configured at runtime —
   changing one means editing `src/config.ts`, rebuilding, and re-installing (a new package is
   a new consent).
+- **EVERY `ctx.host.*` call is async — even where the SDK types a plain return.** `selection.current(): {...}`,
+  `project.listLayers(): LayerSummary[]`, `project.id(): string|null`, `map.metersPerPixel(): number` are all
+  RPC over the membrane and resolve to **Promises**; the frozen types understate this. Forgetting an `await`
+  yields a Promise where an object is expected (`listLayers().map is not a function`). Corollary: any
+  **synchronous** function of yours can make no host calls at all — resolve what it needs beforehand.
+- **`project.gesture(label, fn)` cannot be used from a plugin.** Functions never cross the membrane, so the
+  host receives `undefined` for `fn` and the callback never runs — verified: the host saw
+  `["string","undefined"]`. Issue writes sequentially and coalesce with `history.commit(label)` instead.
+- **`net.fetch` body is NOT a `Uint8Array` in the guest.** It is declared as one, but marshalling is data-only:
+  it arrives as a plain **array-like object** (numeric keys, `instanceof Uint8Array === false`, `.length`
+  absent). Normalise it before decoding or you silently read zero bytes.
+- **No `Intl`.** `Number.prototype.toLocaleString("id-ID")` returns an ungrouped `"1000"`. Format numbers
+  yourself (lobar has `groupThousands`).

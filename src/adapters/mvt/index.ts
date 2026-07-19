@@ -13,6 +13,7 @@ import type { Feature, FeatureCollection, Geometry, GeoJsonProperties, PluginHos
 import { MVT_TEMPLATE, isConfigured } from "../../config";
 import type { BBox } from "../../framework/types";
 import { decodeTile, featureCollection, type TileCoord } from "./decode";
+import { toBytes } from "../utf8";
 
 /** Tiles per run. Well under the 60 req/min ceiling, with room for other pulls. */
 export const DEFAULT_MAX_TILES = 12;
@@ -98,8 +99,9 @@ export async function fetchMvt(
       const res = await host.net.fetch(tileUrl(template, tile), { method: "GET" });
       if (res.status === 404 || res.status === 204) continue;
       if (res.status < 200 || res.status >= 300) continue;
-      if (res.body.length === 0) continue;
-      features.push(...decodeTile(res.body, tile, { layers: opts.layers }));
+      const body = toBytes(res.body); // array-like across the membrane
+      if (body.length === 0) continue;
+      features.push(...decodeTile(body, tile, { layers: opts.layers }));
     } catch {
       // Skip the tile; partial reference cover is expected and tolerable.
     }

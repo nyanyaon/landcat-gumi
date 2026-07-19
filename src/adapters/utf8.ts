@@ -80,3 +80,28 @@ export function utf8Decode(bytes: Uint8Array, start = 0, end = bytes.length): st
   flush();
   return out;
 }
+
+/**
+ * Normalise a value that *should* be bytes into a real `Uint8Array`.
+ *
+ * `net.fetch` declares `body: Uint8Array`, but the membrane marshals data-only:
+ * a typed array crosses as a plain **array-like object** (numeric keys, no
+ * `.length`, `instanceof Uint8Array === false`). Verified in the sandbox. Decode
+ * paths must funnel through this or they silently read zero bytes.
+ */
+export function toBytes(value: unknown): Uint8Array {
+  if (value instanceof Uint8Array) return value;
+  if (Array.isArray(value)) return Uint8Array.from(value as number[]);
+  if (value && typeof value === "object") {
+    const o = value as Record<string | number, unknown> & { length?: unknown };
+    let len = typeof o.length === "number" ? o.length : -1;
+    if (len < 0) {
+      len = 0;
+      while (o[len] !== undefined) len += 1;
+    }
+    const out = new Uint8Array(len);
+    for (let i = 0; i < len; i += 1) out[i] = Number(o[i] ?? 0) & 0xff;
+    return out;
+  }
+  return new Uint8Array(0);
+}

@@ -27,13 +27,18 @@ export function installAdapters(extra: Partial<IngestAdapters>): void {
  * only, so geometry is read back through `project` (both Baseline).
  */
 export async function loadSelection(host: PluginHostApi): Promise<FeatureCollection> {
-  const sel = host.selection.current();
+  // NB: every host call is ASYNC across the membrane, even where the SDK types
+  // a plain return (`current(): {...}`, `listLayers(): LayerSummary[]`). Missing
+  // an await yields a Promise where an object is expected.
+  const sel = await host.selection.current();
   const wanted = new Set(sel.featureIds ?? []);
-  const layerIds = sel.layerIds?.length ? sel.layerIds : host.project.listLayers().map((l) => l.id);
+  const layerIds = sel.layerIds?.length
+    ? sel.layerIds
+    : (await host.project.listLayers()).map((l) => l.id);
 
   const features: Feature<Geometry>[] = [];
   for (const layerId of layerIds) {
-    const layer = host.project.getLayer(layerId);
+    const layer = await host.project.getLayer(layerId);
     if (!layer) continue;
     for (const f of layer.features.features) {
       if (wanted.size === 0 || wanted.has(String(f.id ?? ""))) features.push(f);
@@ -133,8 +138,12 @@ export async function runTemplate(
   const aoi = padBBox(raw);
 
   const params = normalizeParams(args, approxAreaM2(raw));
+  // Resolved here because `buildSheet` is synchronous and therefore cannot make
+  // host calls at all.
+  const projectId = await host.project.id();
   const io: TemplateIo = {
     host,
+    projectId,
     params,
     paper: paper(params.paper, params.orientation),
     aoi,
@@ -149,7 +158,7 @@ export async function runTemplate(
   const doc = await host.project.addLayout(template.title);
   await host.project.updateLayout(doc.id, { sheets: [built] });
 
-  host.ui.toast({
+  await host.ui.toast({
     message: `${template.title} dibuat — buka Layout untuk ekspor PDF.`,
     level: "success",
   });

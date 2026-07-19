@@ -45,3 +45,38 @@ export const NETWORK_HOSTS: string[] = [hostOf(POSTGIS_BASE), hostOf(MVT_TEMPLAT
 export function isConfigured(url: string): boolean {
   return !url.includes("REPLACE-ME");
 }
+
+/* --------------------------------------------------------------- schema */
+
+/**
+ * Collection (table/view) names published by the PostGIS front (#302). Names are
+ * placeholders until that service exists — adjust to match, then rebuild.
+ */
+export const COLLECTIONS = {
+  bidangTerdaftar: "bidang_terdaftar",
+  hguTerdaftar: "hgu_terdaftar",
+  admin: "admin_desa",
+  jalan: "jalan",
+  sungai: "sungai",
+  kawasanHutan: "kawasan_hutan",
+  lp2b: "lp2b",
+  lsd: "lsd",
+  asetPemda: "aset_pemda",
+  rtrw: "rtrw_pola_ruang",
+  pippib: "pippib",
+  garisPantai: "garis_pantai",
+} as const;
+
+/**
+ * Candidate attribute names, tried in order — schemas vary between offices, so
+ * each lookup accepts a few spellings rather than hard-failing on one.
+ */
+export const FIELDS = {
+  nib: ["nib", "NIB", "no_nib"],
+  desa: ["nama_desa", "desa", "kelurahan", "WADMKD"],
+  kecamatan: ["nama_kecamatan", "kecamatan", "WADMKC"],
+  kabupaten: ["nama_kabupaten", "kabupaten", "WADMKK"],
+  provinsi: ["nama_provinsi", "provinsi", "WADMPR"],
+  /** Class/label attribute used by telaah verdicts (#301). */
+  kelas: ["kelas", "fungsi", "keterangan", "nama", "pola_ruang"],
+} as const;

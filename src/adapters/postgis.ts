@@ -13,7 +13,7 @@
  */
 import type { FeatureCollection, PluginHostApi } from "@gumi/plugin-sdk";
 import { POSTGIS_BASE, isConfigured } from "../config";
-import { utf8Decode } from "./utf8";
+import { utf8Decode, toBytes } from "./utf8";
 import type { BBox } from "../framework/types";
 
 /** Response cap the host enforces (8 MiB); we surface a clear error near it. */
@@ -67,14 +67,17 @@ export async function fetchCollection(
   if (res.status < 200 || res.status >= 300) {
     throw new Error(`PostGIS ${collection}: HTTP ${res.status}`);
   }
-  if (res.body.length >= MAX_RESPONSE_BYTES) {
+  // The membrane marshals the declared Uint8Array across as an array-like
+  // object, so normalise before touching `.length` or decoding.
+  const body = toBytes(res.body);
+  if (body.length >= MAX_RESPONSE_BYTES) {
     throw new Error(
-      `PostGIS ${collection}: respons ${res.body.length} byte mencapai batas 8 MiB — perkecil AOI atau turunkan limit.`,
+      `PostGIS ${collection}: respons ${body.length} byte mencapai batas 8 MiB — perkecil AOI atau turunkan limit.`,
     );
   }
 
   // No TextDecoder in the sandbox — decode the bytes ourselves before parsing.
-  const parsed = JSON.parse(utf8Decode(res.body)) as unknown;
+  const parsed = JSON.parse(utf8Decode(body)) as unknown;
   return asFeatureCollection(parsed, collection);
 }
 

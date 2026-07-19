@@ -200,6 +200,23 @@ export function numberedList(
   return out;
 }
 
+/**
+ * Group thousands with an explicit separator (Indonesian convention uses ".").
+ *
+ * QuickJS ships **no `Intl`**, so `Number.prototype.toLocaleString("id-ID")`
+ * silently returns an ungrouped "1000". Anything printed on a sheet must format
+ * numbers itself.
+ */
+export function groupThousands(n: number, sep = "."): string {
+  const digits = Math.round(Math.abs(n)).toString();
+  let out = "";
+  for (let i = 0; i < digits.length; i += 1) {
+    if (i > 0 && (digits.length - i) % 3 === 0) out += sep;
+    out += digits[i];
+  }
+  return n < 0 ? `-${out}` : out;
+}
+
 /** Greedy word wrap to an estimated character budget for `widthMm`. */
 export function wrapText(value: string, widthMm: number, sizeMm: number): string[] {
   const perChar = sizeMm * 0.55;
