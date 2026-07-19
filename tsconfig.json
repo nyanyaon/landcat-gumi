@@ -11,7 +11,13 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "verbatimModuleSyntax": false
+    "verbatimModuleSyntax": false,
+    "baseUrl": ".",
+    "paths": {
+      "@gumi/plugin-sdk": [
+        "./node_modules/@nyanyaon/gumi-plugin-sdk/src/index.ts"
+      ]
+    }
   },
   "include": [
     "src/**/*.ts"

@@ -4,15 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "gumi-plugin build",
-    "package": "gumi-plugin package",
+    "build": "gumi-plugin build . --sdk node_modules/@nyanyaon/gumi-plugin-sdk/src/index.ts",
+    "package": "gumi-plugin package .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gumi/plugin-sdk": "^0.0.0"
+    "@nyanyaon/gumi-plugin-sdk": "file:../../../tmp/gumi-plugin-publish-Yd2P4d/@nyanyaon__gumi-plugin-sdk/nyanyaon-gumi-plugin-sdk-0.1.0.tgz"
   },
   "devDependencies": {
-    "@gumi/plugin-cli": "^0.0.0",
+    "@nyanyaon/gumi-plugin-cli": "file:../../../tmp/gumi-plugin-publish-Yd2P4d/@nyanyaon__gumi-plugin-cli/nyanyaon-gumi-plugin-cli-0.1.0.tgz",
     "typescript": "^5.9.3"
   }
 }
