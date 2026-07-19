@@ -1,0 +1,47 @@
+# PostGIS + pg_featureserv — the HTTP->GeoJSON front lobar's postgis adapter
+# speaks to (wayfinder #302).
+#
+#   docker compose -f deploy/docker-compose.yml up -d
+#   curl 'http://localhost:9000/collections'
+#
+# Ports are deliberately off the defaults so this never collides with gumi's own
+# dev database on 5432.
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: lobar
+      POSTGRES_PASSWORD: lobar
+      POSTGRES_DB: lobar
+    ports:
+      - "55432:5432"
+    volumes:
+      - lobar_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lobar -d lobar"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  featureserv:
+    image: pramsey/pg_featureserv:latest
+    # Postgres restarts once during first-time init, so the healthcheck can pass
+    # a moment before it really accepts connections — retry rather than die.
+    restart: on-failure
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://lobar:lobar@postgis:5432/lobar
+      # Emitted in self-links; set to the public URL once tunnelled.
+      PGFS_SERVER_URLBASE: ${PGFS_URLBASE:-http://localhost:9000}
+      PGFS_PAGING_LIMITMAX: "10000"
+      PGFS_PAGING_LIMITDEFAULT: "1000"
+      # CORS is irrelevant to lobar (the host proxy fetches server-side), but
+      # harmless and useful for poking the API from a browser.
+      PGFS_SERVER_CORSORIGINS: "*"
+    ports:
+      - "9000:9000"
+
+volumes:
+  lobar_pgdata:

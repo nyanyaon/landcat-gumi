@@ -49,22 +49,26 @@ export function isConfigured(url: string): boolean {
 /* --------------------------------------------------------------- schema */
 
 /**
- * Collection (table/view) names published by the PostGIS front (#302). Names are
- * placeholders until that service exists — adjust to match, then rebuild.
+ * Collection ids published by the PostGIS front (#302).
+ *
+ * pg_featureserv exposes tables **schema-qualified** — `public.bidang_terdaftar`,
+ * not `bidang_terdaftar`; the unqualified form 404s (verified against a live
+ * pg_featureserv 1.3.1). Adjust the schema/table names to match the service,
+ * then rebuild.
  */
 export const COLLECTIONS = {
-  bidangTerdaftar: "bidang_terdaftar",
-  hguTerdaftar: "hgu_terdaftar",
-  admin: "admin_desa",
-  jalan: "jalan",
-  sungai: "sungai",
-  kawasanHutan: "kawasan_hutan",
-  lp2b: "lp2b",
-  lsd: "lsd",
-  asetPemda: "aset_pemda",
-  rtrw: "rtrw_pola_ruang",
-  pippib: "pippib",
-  garisPantai: "garis_pantai",
+  bidangTerdaftar: "public.bidang_terdaftar",
+  hguTerdaftar: "public.hgu_terdaftar",
+  admin: "public.admin_desa",
+  jalan: "public.jalan",
+  sungai: "public.sungai",
+  kawasanHutan: "public.kawasan_hutan",
+  lp2b: "public.lp2b",
+  lsd: "public.lsd",
+  asetPemda: "public.aset_pemda",
+  rtrw: "public.rtrw_pola_ruang",
+  pippib: "public.pippib",
+  garisPantai: "public.garis_pantai",
 } as const;
 
 /**
