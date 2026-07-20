@@ -1,9 +1,9 @@
-# Lobar Gumi
+# Landcat Gumi
 
 An extensible **layout-analysis plugin for [gumi](https://github.com/nyanyaon/gumi)**, for BPN
 land-registration work (*pendaftaran tanah*).
 
-Select the requested parcel (*bidang dimohonkan*) in gumi, and lobar pulls the surrounding
+Select the requested parcel (*bidang dimohonkan*) in gumi, and landcat pulls the surrounding
 data, runs the spatial checks, and composes a native print sheet you can export to PDF from
 gumi itself.
 
@@ -27,7 +27,7 @@ src/
     ids.ts             the template roster (manifest + runtime read the same list)
     index.ts           registration barrel
   framework/
-    types.ts           the LobarTemplate seam
+    types.ts           the LandcatTemplate seam
     registry.ts        register() / getTemplate()
     run.ts             the shared runner: selection -> AOI -> analyze -> buildSheet -> layout
     paper.ts           paper sizes (mm) + the >25 Ha suggestion rule

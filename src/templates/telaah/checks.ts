@@ -7,7 +7,7 @@
  * Adding a constraint is one more entry in `CHECKS`.
  *
  * The engine only ever writes **mechanical** verdicts. Legal narrative (enclave
- * per SK, court rulings, klaim masyarakat) is appended by the operator: lobar
+ * per SK, court rulings, klaim masyarakat) is appended by the operator: landcat
  * must never fabricate a citation.
  */
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry } from "@gumi/plugin-sdk";

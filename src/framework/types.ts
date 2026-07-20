@@ -1,5 +1,5 @@
 /**
- * The lobar template seam (wayfinder #293, #298).
+ * The landcat template seam (wayfinder #293, #298).
  *
  * A "template" is a descriptor: it knows what data it needs, how to compute its
  * findings, and how to lay those findings onto one print sheet. Adding a new
@@ -65,8 +65,8 @@ export interface TemplateIo {
  * One layout template. `T` is whatever `analyze` produced; `buildSheet` is the
  * only place that knows how to draw it.
  */
-export interface LobarTemplate<T = unknown> {
-  /** Raw id — the host namespaces it to `lobar-gumi.<id>`. */
+export interface LandcatTemplate<T = unknown> {
+  /** Raw id — the host namespaces it to `landcat-gumi.<id>`. */
   id: string;
   /** Display title; also the generated layout's name. */
   title: string;

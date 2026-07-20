@@ -44,8 +44,8 @@ const COMMON_PARAMS: PluginParamDecl[] = [
 ];
 
 export const manifest = {
-  id: "lobar-gumi",
-  name: "Lobar Gumi",
+  id: "landcat-gumi",
+  name: "Landcat Gumi",
   version: "0.1.0",
   apiVersion: PLUGIN_API_VERSION,
   author: "nyanyaon",
@@ -59,15 +59,15 @@ export const manifest = {
   contributes: {
     commands: TEMPLATE_META.map((t) => ({
       id: t.id,
-      title: `Lobar: ${t.title}`,
-      category: "Lobar",
+      title: `Landcat: ${t.title}`,
+      category: "Landcat",
     })),
     // NB: contribution ids must be unique ACROSS kinds (host validator), so the
     // param-dialog entry cannot reuse the command's id.
     geoprocessors: TEMPLATE_META.map((t) => ({
       id: `${t.id}-params`,
       title: t.title,
-      category: "Lobar",
+      category: "Landcat",
       description: t.description,
       // Common paper/scale/basemap params, then whatever the template adds.
       params: [...COMMON_PARAMS, ...(TEMPLATE_PARAMS[t.id] ?? [])],

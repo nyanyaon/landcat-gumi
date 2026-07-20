@@ -12,7 +12,7 @@
  */
 import type { FeatureCollection, LayoutNode, LayoutSheet } from "@gumi/plugin-sdk";
 import { register } from "../framework/registry";
-import type { LobarTemplate, TemplateIo } from "../framework/types";
+import type { LandcatTemplate, TemplateIo } from "../framework/types";
 import {
   box,
   hline,
@@ -67,7 +67,7 @@ async function tryFetch(
   }
 }
 
-const petaKerja: LobarTemplate<PetaKerjaAnalysis> = {
+const petaKerja: LandcatTemplate<PetaKerjaAnalysis> = {
   id: "peta-kerja",
   title: "Peta Kerja",
   inputs: { subject: "selection", overlays: ["postgis", "mvt"] },

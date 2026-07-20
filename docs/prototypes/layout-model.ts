@@ -1,7 +1,7 @@
 /* ============================================================================
  * PROTOTYPE — react to this, NOT wired / NOT built (wayfinder #293).
  *
- * Sketches lobar's layout model + the template extension seam, grounded in the
+ * Sketches landcat's layout model + the template extension seam, grounded in the
  * REAL gumi facts pinned in docs/PLUGIN-SDK-CHEATSHEET.md:
  *   - a "layout" is a native gumi LayoutDocV2 (project.addLayout/updateLayout)
  *     → reuses map-frame + scale-bar + north-arrow + legend + text + line, and
@@ -28,8 +28,8 @@ import type {
  * 1. THE EXTENSION SEAM — a template is a descriptor. Add one = add a file.
  * ------------------------------------------------------------------------ */
 
-export interface LobarTemplate {
-  /** Raw id, namespaced by the host to `lobar-gumi.<id>`. */
+export interface LandcatTemplate {
+  /** Raw id, namespaced by the host to `landcat-gumi.<id>`. */
   id: string; // "peta-kerja"
   title: string; // "Peta Kerja"
 
@@ -47,7 +47,7 @@ export interface LobarTemplate {
 }
 
 /** Adding "peta telaah spasial" (or a 3rd template) = one more entry here. */
-export const TEMPLATES: Record<string, LobarTemplate> = {
+export const TEMPLATES: Record<string, LandcatTemplate> = {
   "peta-kerja": petaKerja,
   // "peta-telaah-spasial": petaTelaahSpasial,  // same shape, different analyze/buildSheet
 };
@@ -79,7 +79,7 @@ export async function runTemplate(host: PluginHostApi, templateId: string): Prom
  *    of intersected area per class.
  * ------------------------------------------------------------------------ */
 
-const petaKerja: LobarTemplate = {
+const petaKerja: LandcatTemplate = {
   id: "peta-kerja",
   title: "Peta Kerja",
   inputs: { subject: "selection", overlay: "postgis" },

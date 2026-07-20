@@ -1,6 +1,6 @@
 name: build
 
-# Proves lobar builds from a BARE CLONE — the requirement that drove publishing
+# Proves landcat builds from a BARE CLONE — the requirement that drove publishing
 # the SDK/CLI in the first place (#294/#297).
 on:
   push:
@@ -25,5 +25,5 @@ jobs:
       - run: npm run package
       - uses: actions/upload-artifact@v4
         with:
-          name: lobar-gumi-plugin
+          name: landcat-gumi-plugin
           path: "*.zip"

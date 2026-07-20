@@ -5,14 +5,14 @@
  * parcel → load data → **spatial intersection** → write the analysis onto the
  * layout. Its `Hasil Analisis` is generated from the constraint checks; the
  * operator appends the legal narrative (enclave per SK, court rulings, klaim
- * masyarakat) via the `catatan` parameter — lobar never invents a citation.
+ * masyarakat) via the `catatan` parameter — landcat never invents a citation.
  *
  * Differs from peta kerja on nearly every axis, which is the point: it proves
  * the template seam carries genuinely different layouts, not a re-skin.
  */
 import type { FeatureCollection, LayoutNode } from "@gumi/plugin-sdk";
 import { register } from "../framework/registry";
-import type { LobarTemplate, TemplateIo } from "../framework/types";
+import type { LandcatTemplate, TemplateIo } from "../framework/types";
 import {
   box,
   groupThousands,
@@ -50,7 +50,7 @@ export interface TelaahAnalysis {
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 
-const petaTelaah: LobarTemplate<TelaahAnalysis> = {
+const petaTelaah: LandcatTemplate<TelaahAnalysis> = {
   id: "peta-telaah-spasial",
   title: "Peta Telaah Spasial",
   inputs: { subject: "selection", overlays: ["postgis", "mvt"] },
