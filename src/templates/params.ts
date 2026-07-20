@@ -24,7 +24,7 @@ export const PETA_KERJA_PARAMS: PluginParamDecl[] = [
 
 /**
  * Peta telaah spasial (#296). `catatan` is where the operator adds the legal /
- * narrative findings that lobar must never generate itself — separate items
+ * narrative findings that landcat must never generate itself — separate items
  * with `|` or a newline. `luasM2` overrides the computed subject area.
  */
 export const PETA_TELAAH_PARAMS: PluginParamDecl[] = [

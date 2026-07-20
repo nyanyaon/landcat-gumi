@@ -1,6 +1,6 @@
-# `@gumi/plugin-sdk` cheat-sheet (for lobar-gumi)
+# `@gumi/plugin-sdk` cheat-sheet (for landcat-gumi)
 
-Exact signatures lobar-gumi will call, pinned from source so no build ticket re-derives them.
+Exact signatures landcat-gumi will call, pinned from source so no build ticket re-derives them.
 Wayfinder ticket: [#291](https://github.com/nyanyaon/gumi/issues/291). API major: **`PLUGIN_API_VERSION = 1`**.
 
 **Sources** (in the gumi monorepo):
@@ -73,7 +73,7 @@ interface PluginContributes {
 
 ---
 
-## 4. `ctx.host` — the API lobar leans on
+## 4. `ctx.host` — the API landcat leans on
 
 ### `host.project` (Baseline — full read + write, undoable)
 ```ts
@@ -133,7 +133,7 @@ type GpResult = { outputs: { name: string; data: FeatureCollection }[]; meta?: R
 | `densify` | `{ layer, segmentLength?=1, units?="kilometers" }` | `Densified` | LineString only |
 | `measure` | `{ layer }` | `Measured` | appends `area_m2`, `length_m`, `centroid_lng/lat` to props |
 
-⚠️ **`intersect` returns geometry only** — to write analysis (which parcel ∩ which zone, with attributes) lobar must **rejoin source properties itself** after the op (e.g. tag inputs before, or intersect pairwise and carry keys), then `measure` for areas.
+⚠️ **`intersect` returns geometry only** — to write analysis (which parcel ∩ which zone, with attributes) landcat must **rejoin source properties itself** after the op (e.g. tag inputs before, or intersect pairwise and carry keys), then `measure` for areas.
 
 Example:
 ```ts
@@ -199,7 +199,7 @@ Build+package with the CLI (`gumi-plugin scaffold/build/package`) → `plugin.zi
 
 ---
 
-## 7. Consequences for lobar's build (quick map of brief → API)
+## 7. Consequences for landcat's build (quick map of brief → API)
 
 | Brief step | API |
 |---|---|
@@ -232,7 +232,7 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
 - **Contribution ids must be unique ACROSS kinds, not just within one.** The host validator
   rejects a manifest where a `commands` entry and a `geoprocessors` entry share an id
   (`duplicate contribution id "x" (contribution ids must be unique within and across
-  contribution kinds)`). lobar suffixes its param dialogs `-params` for this reason.
+  contribution kinds)`). landcat suffixes its param dialogs `-params` for this reason.
 - **`validateManifest` returns contribution ids already namespaced** as `${pluginId}.${id}`,
   but `buildActivateSnippet` / `ctx.commands.register` want the **raw** un-namespaced id.
   Strip the prefix when feeding validator output back into the activation path.
@@ -243,7 +243,7 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
   `Promise`, `BigInt`, `String.fromCharCode`. Since `net.fetch` returns `body: Uint8Array`,
   **even parsing a JSON response requires hand-rolled UTF-8 decoding** (`src/adapters/utf8.ts`).
   This also rules out libraries that decode strings via `TextDecoder` — notably `pbf`, and
-  therefore `@mapbox/vector-tile`, which is why lobar ships its own MVT decoder.
+  therefore `@mapbox/vector-tile`, which is why landcat ships its own MVT decoder.
 - **`permissions.network` is a build-time constant.** The allowlist is baked into the package
   and validated before any code runs, so endpoint hosts cannot be configured at runtime —
   changing one means editing `src/config.ts`, rebuilding, and re-installing (a new package is
@@ -260,4 +260,4 @@ interface LayoutNode { id; transform:{x;y;rotation;scale}; size?:{w;h}; clip?; k
   it arrives as a plain **array-like object** (numeric keys, `instanceof Uint8Array === false`, `.length`
   absent). Normalise it before decoding or you silently read zero bytes.
 - **No `Intl`.** `Number.prototype.toLocaleString("id-ID")` returns an ungrouped `"1000"`. Format numbers
-  yourself (lobar has `groupThousands`).
+  yourself (landcat has `groupThousands`).

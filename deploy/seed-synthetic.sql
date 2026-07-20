@@ -6,7 +6,7 @@
 -- others sit clear.
 --
 --   docker compose -f deploy/docker-compose.yml exec -T postgis \
---     psql -U lobar -d lobar < deploy/seed-synthetic.sql
+--     psql -U landcat -d landcat < deploy/seed-synthetic.sql
 --
 -- Table names match COLLECTIONS in src/config.ts (schema-qualified as
 -- public.*); attribute names are covered by that file's FIELDS candidate lists.
